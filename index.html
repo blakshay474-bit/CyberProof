@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CyberProof — Advanced Digital Forensic Intelligence Platform. Explore cyber crime types, crime pattern analytics, geo-correlation, and investigation tools.">
+  <meta name="keywords" content="digital forensics, cyber crime, forensic analytics, crime patterns, cyber security, investigation">
+  <title>CyberProof — Digital Forensic Intelligence</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+
+  <!-- ============ NAVIGATION ============ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="22" stroke="url(#logo-grad)" stroke-width="2" fill="none" opacity="0.4"/>
+            <circle cx="24" cy="24" r="16" stroke="url(#logo-grad)" stroke-width="1.5" fill="none" opacity="0.3"/>
+            <path d="M24 6 L24 42 M6 24 L42 24" stroke="url(#logo-grad)" stroke-width="1" opacity="0.2"/>
+            <path d="M24 10 L28 18 L36 20 L30 26 L31 34 L24 30 L17 34 L18 26 L12 20 L20 18 Z" fill="url(#logo-grad)" opacity="0.9"/>
+            <circle cx="24" cy="24" r="4" fill="#0a0e17" stroke="url(#logo-grad)" stroke-width="1.5"/>
+            <defs>
+              <linearGradient id="logo-grad" x1="0" y1="0" x2="48" y2="48">
+                <stop offset="0%" stop-color="#00f0ff"/>
+                <stop offset="50%" stop-color="#3a86ff"/>
+                <stop offset="100%" stop-color="#8338ec"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">CYBERPROOF</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#crime-types">Crime Types</a></li>
+        <li><a href="#patterns">Patterns</a></li>
+        <li><a href="#analytics">Analytics</a></li>
+        <li><a href="#geo">Geo Intel</a></li>
+        <li><a href="#cases">Cases</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#contact" class="nav-cta">⚡ Report Case</a></li>
+      </ul>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============ HERO SECTION ============ -->
+  <section class="hero" id="home">
+    <div class="hero-particles" id="heroParticles"></div>
+    <div class="hero-scanner"></div>
+    <div class="hero-content container">
+      <div class="hero-badge">
+        <span class="pulse"></span>
+        SYSTEM ONLINE // V3.7.2 ACTIVE
+      </div>
+      <h1 class="hero-title">
+        <span class="line">Digital Forensic</span>
+        <span class="line glow-text">Intelligence Platform</span>
+      </h1>
+      <p class="hero-subtitle">
+        Advanced cyber crime analysis, pattern recognition, and geospatial intelligence. 
+        Uncover digital evidence, track threat actors, and correlate crime data across global networks.
+      </p>
+      <div class="hero-buttons">
+        <a href="#crime-types" class="btn-primary">
+          🔍 Explore Crime Types
+        </a>
+        <a href="#analytics" class="btn-secondary">
+          📊 View Analytics
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-value" data-count="24837">0</div>
+          <div class="hero-stat-label">Cases Analyzed</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value" data-count="142">0</div>
+          <div class="hero-stat-label">Countries Covered</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value" data-count="98" data-suffix="%">0</div>
+          <div class="hero-stat-label">Analysis Accuracy</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value" data-count="1247">0</div>
+          <div class="hero-stat-label">Active Investigations</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CRIME TYPES SECTION ============ -->
+  <section class="section" id="crime-types">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Classification Matrix</span>
+        <h2 class="section-title">Types of <span class="highlight">Cyber Crimes</span></h2>
+        <p class="section-desc">Comprehensive classification of digital forensic cases — from network intrusions to social engineering attacks. Each category includes methods, patterns, and severity assessments.</p>
+      </div>
+      <div class="crime-types-grid" id="crimeTypesGrid">
+        <!-- Cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CRIME PATTERNS SECTION ============ -->
+  <section class="section" id="patterns">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Pattern Recognition</span>
+        <h2 class="section-title">Crime <span class="highlight">Pattern Analysis</span></h2>
+        <p class="section-desc">AI-powered pattern detection across historical crime data. Identify attack vectors, temporal trends, and behavioral signatures.</p>
+      </div>
+      <div class="patterns-wrapper reveal">
+        <div class="pattern-chart-card">
+          <div class="pattern-chart-header">
+            <span class="pattern-chart-title">Attack Vector Distribution</span>
+            <span class="pattern-chart-badge">Live Feed</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="attackVectorChart"></canvas>
+          </div>
+        </div>
+        <div class="pattern-chart-card">
+          <div class="pattern-chart-header">
+            <span class="pattern-chart-title">Crime Category Breakdown</span>
+            <span class="pattern-chart-badge">2024-2026</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-wrapper reveal">
+        <div class="timeline-chart-card">
+          <div class="pattern-chart-header">
+            <span class="pattern-chart-title">Incident Timeline — Monthly Trend Analysis</span>
+            <span class="pattern-chart-badge">12-Month Rolling</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="timelineChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ANALYTICS DASHBOARD ============ -->
+  <section class="section" id="analytics">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Intelligence Dashboard</span>
+        <h2 class="section-title">Forensic <span class="highlight">Analytics</span></h2>
+        <p class="section-desc">Real-time metrics and deep analytics on cyber crime trends, response effectiveness, and threat landscape evolution.</p>
+      </div>
+      <div class="analytics-top-row reveal">
+        <div class="analytics-metric-card" style="--metric-color: var(--neon-cyan)">
+          <div class="metric-icon">🛡️</div>
+          <div class="metric-value" data-count="4892">0</div>
+          <div class="metric-label">Threats Detected</div>
+          <div class="metric-change up">↑ 23.4% vs last quarter</div>
+        </div>
+        <div class="analytics-metric-card" style="--metric-color: var(--neon-green)">
+          <div class="metric-icon">✅</div>
+          <div class="metric-value" data-count="3847">0</div>
+          <div class="metric-label">Cases Resolved</div>
+          <div class="metric-change down">↓ 12.1% pending rate</div>
+        </div>
+        <div class="analytics-metric-card" style="--metric-color: var(--neon-purple)">
+          <div class="metric-icon">⏱️</div>
+          <div class="metric-value" data-count="4" data-suffix=".2h">0</div>
+          <div class="metric-label">Avg Response Time</div>
+          <div class="metric-change down">↓ 31% improvement</div>
+        </div>
+        <div class="analytics-metric-card" style="--metric-color: var(--neon-orange)">
+          <div class="metric-icon">💰</div>
+          <div class="metric-value" data-prefix="$" data-count="847" data-suffix="M">0</div>
+          <div class="metric-label">Losses Prevented</div>
+          <div class="metric-change up">↑ 67% YoY growth</div>
+        </div>
+      </div>
+      <div class="analytics-charts-row reveal">
+        <div class="analytics-chart-card">
+          <div class="pattern-chart-header">
+            <span class="pattern-chart-title">Severity Distribution Over Time</span>
+            <span class="pattern-chart-badge">Stacked View</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="severityChart"></canvas>
+          </div>
+        </div>
+        <div class="analytics-chart-card">
+          <div class="pattern-chart-header">
+            <span class="pattern-chart-title">Threat Actor Profiles</span>
+            <span class="pattern-chart-badge">Top 5</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="threatActorChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GEO CORRELATION SECTION ============ -->
+  <section class="section" id="geo">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Geospatial Intelligence</span>
+        <h2 class="section-title">Locality & <span class="highlight">Correlation</span></h2>
+        <p class="section-desc">Geographic hotspot mapping and cross-regional correlation analysis. Understand how crime clusters form and propagate across jurisdictions.</p>
+      </div>
+      <div class="geo-wrapper">
+        <div class="geo-map-card reveal-left">
+          <div class="pattern-chart-header">
+            <span class="pattern-chart-title">Global Cyber Crime Heatmap</span>
+            <span class="pattern-chart-badge live-clock" id="liveClock">00:00:00 UTC</span>
+          </div>
+          <div class="geo-map" id="geoMap">
+            <!-- Interactive map rendered by JS -->
+          </div>
+        </div>
+        <div class="geo-insights reveal-right" id="geoInsights">
+          <!-- Insight cards injected by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CASE STUDIES ============ -->
+  <section class="section" id="cases">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Case Archive</span>
+        <h2 class="section-title">Notable <span class="highlight">Investigations</span></h2>
+        <p class="section-desc">Explore landmark digital forensic cases. Each case study includes methodology, evidence analysis, and outcome assessment.</p>
+      </div>
+      <div class="cases-grid" id="casesGrid">
+        <!-- Case cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INVESTIGATION TOOLS ============ -->
+  <section class="section" id="tools">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Forensic Arsenal</span>
+        <h2 class="section-title">Investigation <span class="highlight">Tools</span></h2>
+        <p class="section-desc">Industry-standard digital forensics tools used by our analysts for evidence acquisition, analysis, and reporting.</p>
+      </div>
+      <div class="tools-grid" id="toolsGrid">
+        <!-- Tools injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#" class="nav-logo" style="margin-bottom:8px;display:inline-flex;">
+            <div class="logo-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="24" cy="24" r="22" stroke="url(#logo-grad2)" stroke-width="2" fill="none" opacity="0.4"/>
+                <path d="M24 10 L28 18 L36 20 L30 26 L31 34 L24 30 L17 34 L18 26 L12 20 L20 18 Z" fill="url(#logo-grad2)" opacity="0.9"/>
+                <circle cx="24" cy="24" r="4" fill="#0a0e17" stroke="url(#logo-grad2)" stroke-width="1.5"/>
+                <defs>
+                  <linearGradient id="logo-grad2" x1="0" y1="0" x2="48" y2="48">
+                    <stop offset="0%" stop-color="#00f0ff"/>
+                    <stop offset="100%" stop-color="#8338ec"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="logo-text">CYBERPROOF</span>
+          </a>
+          <p class="footer-brand-desc">
+            Advanced digital forensic intelligence platform providing real-time cyber crime analytics, 
+            pattern recognition, and geospatial threat intelligence to law enforcement and cybersecurity professionals worldwide.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-heading">Platform</h4>
+          <ul class="footer-links">
+            <li><a href="#crime-types">Crime Types</a></li>
+            <li><a href="#patterns">Pattern Analysis</a></li>
+            <li><a href="#analytics">Analytics Dashboard</a></li>
+            <li><a href="#geo">Geo Intelligence</a></li>
+            <li><a href="#tools">Forensic Tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Resources</h4>
+          <ul class="footer-links">
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">API Reference</a></li>
+            <li><a href="#">Training Portal</a></li>
+            <li><a href="#">Threat Intel Feed</a></li>
+            <li><a href="#">Community Forum</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Legal</h4>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Data Retention</a></li>
+            <li><a href="#">Compliance</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 CyberProof Intelligence Platform. All rights reserved.</span>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-link" aria-label="Twitter">𝕏</a>
+          <a href="#" class="footer-social-link" aria-label="GitHub">⌨</a>
+          <a href="#" class="footer-social-link" aria-label="LinkedIn">in</a>
+          <a href="#" class="footer-social-link" aria-label="Discord">💬</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ MODAL ============ -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content" id="modalContent">
+      <!-- Dynamic content -->
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
