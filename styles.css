@@ -1441,3 +1441,17 @@ body::after {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Voiceflow Chatbot Customization ---------- */
+#vf-chat-widget {
+  z-index: 9999 !important;
+}
+
+/* Ensure widget doesn't block critical UI on small screens */
+@media (max-width: 768px) {
+  .v-chat-button {
+    bottom: 20px !important;
+    right: 20px !important;
+  }
+}
+

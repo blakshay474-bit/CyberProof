@@ -251,7 +251,18 @@ document.addEventListener('DOMContentLoaded', () => {
     renderSeverityChart();
     renderThreatActorChart();
   });
+
+  // Initialize Voiceflow Chatbot
+  initVoiceflow();
 });
+
+
+// ========== VOICEFLOW CHATBOT ==========
+function initVoiceflow() {
+  console.log("Initializing CyberProof AI Assistant...");
+  // The script tag in index.html handles the heavy lifting, 
+  // but we ensure the environment is ready here.
+}
 
 
 // ========== UTILITIES ==========
